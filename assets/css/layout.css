@@ -3,10 +3,17 @@
    页面骨架：背景光晕、顶部导航、移动端抽屉、首屏、方块视觉、分区与页脚。
    ========================================================================== */
 /* 背景光晕层 */
+/* 背景：顶部柔和光晕 + 底部极淡过渡，静态不流动 */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);transition:background-color .5s ease}
-.orb{position:absolute;border-radius:50%;will-change:transform}
-.orb.a{width:min(86vmax,840px);height:min(86vmax,840px);left:-30vmax;top:-38vmax;background:radial-gradient(closest-side,var(--orb1),transparent 70%);animation:orb-a 50s ease-in-out infinite alternate}
-.orb.b{width:min(70vmax,740px);height:min(70vmax,740px);right:-26vmax;top:10vmax;background:radial-gradient(closest-side,var(--orb2),transparent 72%);animation:orb-b 62s ease-in-out infinite alternate}
+.orb{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;pointer-events:none}
+.orb.a{
+  top:-42vh;width:min(1500px,180vw);height:min(1050px,120vh);
+  background:radial-gradient(closest-side,var(--glow-top),transparent 68%);
+}
+.orb.b{
+  bottom:-46vh;width:min(1200px,150vw);height:min(820px,100vh);
+  background:radial-gradient(closest-side,var(--glow-bottom),transparent 72%);
+}
 
 /* 顶部导航 */
 /* ================= 方案一：传统专业全宽导航栏 ================= */
@@ -24,7 +31,7 @@
 .nav-inner{
   display:flex;align-items:center;gap:8px;
   width:min(var(--max),100% - 48px);margin-inline:auto;
-  height:52px;
+  height:56px;
 }
 .brand{display:flex;align-items:center;flex:none;gap:9px}
 .mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;overflow:hidden;flex:none}
@@ -32,15 +39,15 @@
 .brand-name{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:var(--text)}
 
 /* 导航项：shadcn/ui NavigationMenu 触发器样式 */
-.nav-links{display:flex;align-items:center;gap:6px;margin-left:auto}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav-links > a,.community-btn{
-  display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:8px;
-  font-size:13.5px;font-weight:500;color:var(--text2);white-space:nowrap;
-  transition:background-color .2s ease,color .2s ease;
+  display:flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:6px;
+  font-size:13px;font-weight:500;letter-spacing:0;color:var(--text2);white-space:nowrap;
+  transition:background-color .15s ease,color .15s ease;
 }
 .nav-links > a:hover,.community-btn:hover{color:var(--text);background:var(--fill)}
 .cwrap.open .community-btn{color:var(--text);background:var(--fill)}
-.nav-act{display:flex;align-items:center;gap:14px;margin-left:24px}
+.nav-act{display:flex;align-items:center;gap:10px;margin-left:18px}
 
 /* 汉堡按钮 */
 .menu-btn{display:none;position:relative;width:32px;height:32px;border-radius:50%;color:var(--text);flex:none;margin-left:auto}

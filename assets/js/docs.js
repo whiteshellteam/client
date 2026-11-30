@@ -9,14 +9,19 @@ window.WS.docs = {
   settings: {
     title: '设置',
     body: ''
-      + '<div class="setting-row">'
-      +   '<div>'
-      +     '<p class="setting-name">深色模式</p>'
-      +     '<p class="setting-desc">切换站点的亮色 / 深色外观</p>'
+      + '<div class="setting-group">'
+      +   '<div class="setting-row">'
+      +     '<span class="setting-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>'
+      +     '<div class="setting-text">'
+      +       '<p class="setting-name">深色模式</p>'
+      +       '<p class="setting-desc">切换站点的亮色 / 深色外观</p>'
+      +     '</div>'
+      +     '<button class="switch" type="button" role="switch" aria-checked="false" aria-label="深色模式" data-theme-switch></button>'
       +   '</div>'
-      +   '<button class="switch" type="button" role="switch" aria-checked="false" aria-label="深色模式" data-theme-switch></button>'
       + '</div>'
+      + '<p class="setting-foot">设置仅保存在本机浏览器，不会上传。</p>'
   },
+
 
   other: {
     title: '其他问题',

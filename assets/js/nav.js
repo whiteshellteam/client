@@ -5,7 +5,7 @@
 (function (WS) {
   'use strict';
 
-  var NAV_OFFSET = 52; // 顶部导航栏高度
+  var NAV_OFFSET = 56; // 顶部导航栏高度
 
   var dropdown = null;
   var dropdownBtn = null;
