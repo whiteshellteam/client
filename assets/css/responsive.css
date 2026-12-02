@@ -40,7 +40,7 @@
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .orb,.hero h1,.hero .sub,.hero-actions,.hero-visual,.pvp-art{animation:none}
+  .hero h1,.hero .sub,.hero-actions,.hero-visual,.pvp-art{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
   .modal-box,.log-box{animation:none}
 }

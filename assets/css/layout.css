@@ -1,20 +1,9 @@
 /* ==========================================================================
    WhiteShell · Layout
-   页面骨架：背景光晕、顶部导航、移动端抽屉、首屏、方块视觉、分区与页脚。
+   页面骨架：背景、顶部导航、移动端抽屉、首屏、视觉元素、分区与页脚。
    ========================================================================== */
-/* 背景光晕层 */
-/* 背景：顶部柔和光晕 + 底部极淡过渡，静态不流动 */
+/* 背景层：纯色，随主题切换 */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);transition:background-color .5s ease}
-.orb{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;pointer-events:none}
-.orb.a{
-  top:-42vh;width:min(1500px,180vw);height:min(1050px,120vh);
-  background:radial-gradient(closest-side,var(--glow-top),transparent 68%);
-}
-.orb.b{
-  bottom:-46vh;width:min(1200px,150vw);height:min(820px,100vh);
-  background:radial-gradient(closest-side,var(--glow-bottom),transparent 72%);
-}
-
 /* 顶部导航 */
 /* ================= 方案一：传统专业全宽导航栏 ================= */
 .nav{
