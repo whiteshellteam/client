@@ -647,6 +647,14 @@ window.WS.docs = {
   var card = null;
   var timer = 0;
 
+  /* 图标尽早开始下载（约 9KB），等它 ready 再露浮层，避免先出现灰块 */
+  var iconReady = false;
+  (function preloadIcon() {
+    var pre = new Image();
+    pre.onload = pre.onerror = function () { iconReady = true; };
+    pre.src = FALLBACK.icon;
+  })();
+
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -780,12 +788,50 @@ window.WS.docs = {
     card = build(data);
     document.body.appendChild(card);
     document.body.classList.add('kook-open');
-    window.requestAnimationFrame(function () {
-      if (card) card.classList.add('show');
-    });
+
+    var revealed = false;
+    function reveal() {
+      if (revealed || !card) return;
+      revealed = true;
+      window.requestAnimationFrame(function () {
+        if (card) card.classList.add('show');
+      });
+    }
+
+    var icon = card.querySelector('.kook-icon');
+    if (iconReady || (icon && icon.complete && icon.naturalWidth)) {
+      reveal();
+    } else if (icon) {
+      icon.addEventListener('load', reveal, { once: true });
+      icon.addEventListener('error', reveal, { once: true });
+      window.setTimeout(reveal, 1200);
+    } else {
+      reveal();
+    }
+  }
+
+  var CACHE_KEY = 'ws-kook-data';
+  var CACHE_TTL = 6e5;
+
+  function readCache() {
+    try {
+      var raw = window.sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || !obj.t || Date.now() - obj.t > CACHE_TTL || !obj.d) return null;
+      return obj.d;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(data) {
+    try {
+      window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: data }));
+    } catch (e) {}
   }
 
   function fetchWidget() {
+    var cached = readCache();
+    if (cached) return Promise.resolve(cached);
     if (!window.fetch || !window.Promise) return Promise.resolve(FALLBACK);
 
     var controller = window.AbortController ? new AbortController() : null;
@@ -797,7 +843,11 @@ window.WS.docs = {
         if (!res.ok) throw new Error('bad status');
         return res.json();
       })
-      .then(function (data) { return data && data.name ? data : FALLBACK; })
+      .then(function (data) {
+        var out = data && data.name ? data : FALLBACK;
+        if (out !== FALLBACK) writeCache(out);
+        return out;
+      })
       .catch(function () {
         window.clearTimeout(abortTimer);
         return FALLBACK;

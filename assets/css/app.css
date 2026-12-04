@@ -33,6 +33,7 @@
   --toast-bg:#1c1c1e;
   --toast-fg:#f5f5f7;
   --toast-line:rgba(255,255,255,.12);
+  --mask:rgba(20,21,26,.16);
 }
 [data-theme="dark"]{
   color-scheme: dark;
@@ -56,6 +57,7 @@
   --toast-bg:#2c2c2e;
   --toast-fg:#f5f5f7;
   --toast-line:rgba(255,255,255,.12);
+  --mask:rgba(0,0,0,.36);
 }
 
 /* ===== base.css ===== */
@@ -318,7 +320,13 @@ footer{margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--line);padding
 /* Modals —— shadcn/ui Dialog 规格 */
 .modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px}
 .modal[hidden]{display:none}
-.modal-mask{position:absolute;inset:0;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal-mask{
+  position:absolute;inset:0;
+  background:var(--mask);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  animation:mask-in .18s ease both;
+}
 .modal-box{
   position:relative;width:min(440px,100%);max-height:min(90vh,760px);
   overflow:auto;overscroll-behavior:contain;
@@ -361,7 +369,13 @@ footer{margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--line);padding
 /* 资源异常弹窗：同一套语言 */
 .log-modal{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:16px}
 .log-modal[hidden]{display:none}
-.log-mask{position:absolute;inset:0;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.log-mask{
+  position:absolute;inset:0;
+  background:var(--mask);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  animation:mask-in .18s ease both;
+}
 .log-box{
   position:relative;width:min(440px,100%);max-height:min(90vh,760px);
   display:flex;flex-direction:column;
@@ -494,6 +508,8 @@ body.kook-open #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .js .rv.in{opacity:1;transform:none}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes sheet-up{from{transform:translateY(28px);opacity:.7}to{transform:none;opacity:1}}
+
+@keyframes mask-in{from{opacity:0}to{opacity:1}}
 
 /* ===== responsive.css ===== */
 /* ==========================================================================

@@ -85,7 +85,13 @@
 /* Modals —— shadcn/ui Dialog 规格 */
 .modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px}
 .modal[hidden]{display:none}
-.modal-mask{position:absolute;inset:0;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal-mask{
+  position:absolute;inset:0;
+  background:var(--mask);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  animation:mask-in .18s ease both;
+}
 .modal-box{
   position:relative;width:min(440px,100%);max-height:min(90vh,760px);
   overflow:auto;overscroll-behavior:contain;
@@ -128,7 +134,13 @@
 /* 资源异常弹窗：同一套语言 */
 .log-modal{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:16px}
 .log-modal[hidden]{display:none}
-.log-mask{position:absolute;inset:0;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.log-mask{
+  position:absolute;inset:0;
+  background:var(--mask);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  animation:mask-in .18s ease both;
+}
 .log-box{
   position:relative;width:min(440px,100%);max-height:min(90vh,760px);
   display:flex;flex-direction:column;
