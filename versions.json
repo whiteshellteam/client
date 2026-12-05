@@ -1,6 +1,6 @@
 [
   {
-    "icon": "https://whiteshellteam.github.io/client/assets/icon-mc.png",
+    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
     "id": 1001,
     "name": "Minecraft China",
     "packageName": "com.netease.x19",
@@ -38,7 +38,7 @@
     }
   },
   {
-    "icon": "https://whiteshellteam.github.io/client/assets/icon-mc-beta.png",
+    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
     "id": 1002,
     "name": "Minecraft China Beta",
     "packageName": "com.netease.x19.beta",
@@ -72,7 +72,7 @@
     }
   },
   {
-    "icon": "https://whiteshellteam.github.io/client/assets/icon-tool.png",
+    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
     "id": 1003,
     "name": "WhiteShell Toolbox",
     "packageName": "com.whiteshell.toolbox",
@@ -132,7 +132,7 @@
     }
   },
   {
-    "icon": "https://whiteshellteam.github.io/client/assets/icon-plugin.png",
+    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
     "id": 1005,
     "name": "Resource Pack Bundle",
     "packageName": "com.whiteshell.respack",
