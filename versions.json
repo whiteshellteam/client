@@ -1,0 +1,164 @@
+[
+  {
+    "icon": "https://whiteshellteam.github.io/client/assets/icon-mc.png",
+    "id": 1001,
+    "name": "Minecraft China",
+    "packageName": "com.netease.x19",
+    "support": true,
+    "type": "正式版",
+    "url": "https://example.com/download/minecraft-china-3.10.5.apk",
+    "versionCode": 301050327,
+    "versionName": "3.10.5.301327",
+    "description": "网易我的世界中国版客户端，当前最新稳定版本。",
+    "locales": {
+      "zh": {
+        "name": "我的世界（中国版）",
+        "description": "网易我的世界中国版客户端，当前最新稳定版本。"
+      },
+      "zh-Hans": {
+        "name": "我的世界（中国版）",
+        "description": "网易我的世界中国版客户端，当前最新稳定版本。"
+      },
+      "zh-Hant": {
+        "name": "我的世界（中國版）",
+        "description": "網易我的世界中國版客戶端，目前最新穩定版本。"
+      },
+      "en": {
+        "name": "Minecraft (China)",
+        "description": "NetEase Minecraft China client, latest stable build."
+      },
+      "ja": {
+        "name": "マインクラフト（中国版）",
+        "description": "NetEase マインクラフト中国版クライアント、最新安定版。"
+      },
+      "ko": {
+        "name": "마인크래프트 (중국판)",
+        "description": "NetEase 마인크래프트 중국판 클라이언트, 최신 안정 버전."
+      }
+    }
+  },
+  {
+    "icon": "https://whiteshellteam.github.io/client/assets/icon-mc-beta.png",
+    "id": 1002,
+    "name": "Minecraft China Beta",
+    "packageName": "com.netease.x19.beta",
+    "support": true,
+    "type": "测试版",
+    "url": "https://example.com/download/minecraft-china-3.11.0-beta.apk",
+    "versionCode": 301100001,
+    "versionName": "3.11.0.100001",
+    "description": "抢先体验下个版本的新功能，可能不稳定。",
+    "locales": {
+      "zh": {
+        "name": "我的世界（测试版）",
+        "description": "抢先体验下个版本的新功能，可能不稳定。"
+      },
+      "zh-Hans": {
+        "name": "我的世界（测试版）",
+        "description": "抢先体验下个版本的新功能，可能不稳定。"
+      },
+      "zh-Hant": {
+        "name": "我的世界（測試版）",
+        "description": "搶先體驗下個版本的新功能，可能不穩定。"
+      },
+      "en": {
+        "name": "Minecraft China (Beta)",
+        "description": "Try next-version features early. May be unstable."
+      },
+      "ja": {
+        "name": "マインクラフト（ベータ）",
+        "description": "次期バージョンの新機能を先行体験。不安定な場合があります。"
+      }
+    }
+  },
+  {
+    "icon": "https://whiteshellteam.github.io/client/assets/icon-tool.png",
+    "id": 1003,
+    "name": "WhiteShell Toolbox",
+    "packageName": "com.whiteshell.toolbox",
+    "support": false,
+    "type": "工具",
+    "url": "https://example.com/download/whiteshell-toolbox-1.0.0.apk",
+    "versionCode": 10000,
+    "versionName": "1.0.0",
+    "description": "配套工具箱，提供资源管理与日志导出功能。",
+    "locales": {
+      "zh": {
+        "name": "白壳工具箱",
+        "description": "配套工具箱，提供资源管理与日志导出功能。"
+      },
+      "zh-Hans": {
+        "name": "白壳工具箱",
+        "description": "配套工具箱，提供资源管理与日志导出功能。"
+      },
+      "zh-Hant": {
+        "name": "白殼工具箱",
+        "description": "配套工具箱，提供資源管理與日誌匯出功能。"
+      },
+      "en": {
+        "name": "WhiteShell Toolbox",
+        "description": "Companion toolbox for resource management and log export."
+      }
+    }
+  },
+  {
+    "icon": "",
+    "id": 1004,
+    "name": "Legacy Build",
+    "packageName": "com.netease.x19.legacy",
+    "support": false,
+    "type": "归档",
+    "url": "https://example.com/download/minecraft-china-2.9.0.apk",
+    "versionCode": 290000000,
+    "versionName": "2.9.0.0",
+    "description": "旧版本归档，仅用于兼容性排查，不推荐日常使用。",
+    "locales": {
+      "zh": {
+        "name": "历史版本",
+        "description": "旧版本归档，仅用于兼容性排查，不推荐日常使用。"
+      },
+      "zh-Hans": {
+        "name": "历史版本",
+        "description": "旧版本归档，仅用于兼容性排查，不推荐日常使用。"
+      },
+      "zh-Hant": {
+        "name": "歷史版本",
+        "description": "舊版本封存，僅用於相容性排查，不建議日常使用。"
+      },
+      "en": {
+        "name": "Legacy Build",
+        "description": "Archived old build, for compatibility testing only."
+      }
+    }
+  },
+  {
+    "icon": "https://whiteshellteam.github.io/client/assets/icon-plugin.png",
+    "id": 1005,
+    "name": "Resource Pack Bundle",
+    "packageName": "com.whiteshell.respack",
+    "support": true,
+    "type": "内测",
+    "url": "https://example.com/download/respack-bundle-0.9.0.apk",
+    "versionCode": 900,
+    "versionName": "0.9.0",
+    "description": "内测资源包合集，功能尚未定型，反馈请走 KOOK。",
+    "locales": {
+      "zh": {
+        "name": "资源包合集（内测）",
+        "description": "内测资源包合集，功能尚未定型，反馈请走 KOOK。"
+      },
+      "zh-Hans": {
+        "name": "资源包合集（内测）",
+        "description": "内测资源包合集，功能尚未定型，反馈请走 KOOK。"
+      },
+      "zh-Hant": {
+        "name": "資源包合集（內測）",
+        "description": "內測資源包合集，功能尚未定型，回饋請走 KOOK。"
+      },
+      "en": {
+        "name": "Resource Pack Bundle (Alpha)",
+        "description": "Alpha resource pack bundle. Features not final."
+      }
+    }
+  }
+]
