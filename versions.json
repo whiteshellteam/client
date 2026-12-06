@@ -8,26 +8,7 @@
     "type": "工具",
     "url": "https://raw.githubusercontent.com/whiteshellteam/client/main/apk/lspatch-1.2.apk",
     "versionCode": 120,
-    "versionName": "1.2",
-    "description": "免 root 的 LSPosed 实现，通过修补 APK 让模块在目标应用内运行。",
-    "locales": {
-      "zh": {
-        "name": "LSPatch",
-        "description": "免 root 的 LSPosed 实现，通过修补 APK 让模块在目标应用内运行。"
-      },
-      "zh-Hans": {
-        "name": "LSPatch",
-        "description": "免 root 的 LSPosed 实现，通过修补 APK 让模块在目标应用内运行。"
-      },
-      "zh-Hant": {
-        "name": "LSPatch",
-        "description": "免 root 的 LSPosed 實作，透過修補 APK 讓模組在目標應用程式內執行。"
-      },
-      "en": {
-        "name": "LSPatch",
-        "description": "Rootless LSPosed implementation. Patches an APK so modules run inside the target app."
-      }
-    }
+    "versionName": "1.2"
   },
   {
     "icon": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/icons/npatch.png",
@@ -36,27 +17,8 @@
     "packageName": "top.nkbe.npatch",
     "support": true,
     "type": "工具",
-    "url": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/apk/npatch-1.0.7.apk",
+    "url": "https://raw.githubusercontent.com/whiteshellteam/client/main/apk/npatch-1.0.7.apk",
     "versionCode": 107,
-    "versionName": "1.0.7",
-    "description": "轻量级免 root 模块加载器，支持 Shizuku 模式。",
-    "locales": {
-      "zh": {
-        "name": "NPatch",
-        "description": "轻量级免 root 模块加载器，支持 Shizuku 模式。"
-      },
-      "zh-Hans": {
-        "name": "NPatch",
-        "description": "轻量级免 root 模块加载器，支持 Shizuku 模式。"
-      },
-      "zh-Hant": {
-        "name": "NPatch",
-        "description": "輕量級免 root 模組載入器，支援 Shizuku 模式。"
-      },
-      "en": {
-        "name": "NPatch",
-        "description": "Lightweight rootless module loader with Shizuku support."
-      }
-    }
+    "versionName": "1.0.7"
   }
 ]
