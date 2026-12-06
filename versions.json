@@ -1,163 +1,61 @@
 [
   {
-    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
-    "id": 1001,
-    "name": "Minecraft China",
-    "packageName": "com.netease.x19",
+    "icon": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/icons/lspatch.png",
+    "id": 2001,
+    "name": "LSPatch",
+    "packageName": "org.lsposed.lspatch",
     "support": true,
-    "type": "正式版",
-    "url": "https://example.com/download/minecraft-china-3.10.5.apk",
-    "versionCode": 301050327,
-    "versionName": "3.10.5.301327",
-    "description": "网易我的世界中国版客户端，当前最新稳定版本。",
-    "locales": {
-      "zh": {
-        "name": "我的世界（中国版）",
-        "description": "网易我的世界中国版客户端，当前最新稳定版本。"
-      },
-      "zh-Hans": {
-        "name": "我的世界（中国版）",
-        "description": "网易我的世界中国版客户端，当前最新稳定版本。"
-      },
-      "zh-Hant": {
-        "name": "我的世界（中國版）",
-        "description": "網易我的世界中國版客戶端，目前最新穩定版本。"
-      },
-      "en": {
-        "name": "Minecraft (China)",
-        "description": "NetEase Minecraft China client, latest stable build."
-      },
-      "ja": {
-        "name": "マインクラフト（中国版）",
-        "description": "NetEase マインクラフト中国版クライアント、最新安定版。"
-      },
-      "ko": {
-        "name": "마인크래프트 (중국판)",
-        "description": "NetEase 마인크래프트 중국판 클라이언트, 최신 안정 버전."
-      }
-    }
-  },
-  {
-    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
-    "id": 1002,
-    "name": "Minecraft China Beta",
-    "packageName": "com.netease.x19.beta",
-    "support": true,
-    "type": "测试版",
-    "url": "https://example.com/download/minecraft-china-3.11.0-beta.apk",
-    "versionCode": 301100001,
-    "versionName": "3.11.0.100001",
-    "description": "抢先体验下个版本的新功能，可能不稳定。",
-    "locales": {
-      "zh": {
-        "name": "我的世界（测试版）",
-        "description": "抢先体验下个版本的新功能，可能不稳定。"
-      },
-      "zh-Hans": {
-        "name": "我的世界（测试版）",
-        "description": "抢先体验下个版本的新功能，可能不稳定。"
-      },
-      "zh-Hant": {
-        "name": "我的世界（測試版）",
-        "description": "搶先體驗下個版本的新功能，可能不穩定。"
-      },
-      "en": {
-        "name": "Minecraft China (Beta)",
-        "description": "Try next-version features early. May be unstable."
-      },
-      "ja": {
-        "name": "マインクラフト（ベータ）",
-        "description": "次期バージョンの新機能を先行体験。不安定な場合があります。"
-      }
-    }
-  },
-  {
-    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
-    "id": 1003,
-    "name": "WhiteShell Toolbox",
-    "packageName": "com.whiteshell.toolbox",
-    "support": false,
     "type": "工具",
-    "url": "https://example.com/download/whiteshell-toolbox-1.0.0.apk",
-    "versionCode": 10000,
-    "versionName": "1.0.0",
-    "description": "配套工具箱，提供资源管理与日志导出功能。",
+    "url": "https://raw.githubusercontent.com/whiteshellteam/client/main/apk/lspatch-1.2.apk",
+    "versionCode": 120,
+    "versionName": "1.2",
+    "description": "免 root 的 LSPosed 实现，通过修补 APK 让模块在目标应用内运行。",
     "locales": {
       "zh": {
-        "name": "白壳工具箱",
-        "description": "配套工具箱，提供资源管理与日志导出功能。"
+        "name": "LSPatch",
+        "description": "免 root 的 LSPosed 实现，通过修补 APK 让模块在目标应用内运行。"
       },
       "zh-Hans": {
-        "name": "白壳工具箱",
-        "description": "配套工具箱，提供资源管理与日志导出功能。"
+        "name": "LSPatch",
+        "description": "免 root 的 LSPosed 实现，通过修补 APK 让模块在目标应用内运行。"
       },
       "zh-Hant": {
-        "name": "白殼工具箱",
-        "description": "配套工具箱，提供資源管理與日誌匯出功能。"
+        "name": "LSPatch",
+        "description": "免 root 的 LSPosed 實作，透過修補 APK 讓模組在目標應用程式內執行。"
       },
       "en": {
-        "name": "WhiteShell Toolbox",
-        "description": "Companion toolbox for resource management and log export."
+        "name": "LSPatch",
+        "description": "Rootless LSPosed implementation. Patches an APK so modules run inside the target app."
       }
     }
   },
   {
-    "icon": "",
-    "id": 1004,
-    "name": "Legacy Build",
-    "packageName": "com.netease.x19.legacy",
-    "support": false,
-    "type": "归档",
-    "url": "https://example.com/download/minecraft-china-2.9.0.apk",
-    "versionCode": 290000000,
-    "versionName": "2.9.0.0",
-    "description": "旧版本归档，仅用于兼容性排查，不推荐日常使用。",
-    "locales": {
-      "zh": {
-        "name": "历史版本",
-        "description": "旧版本归档，仅用于兼容性排查，不推荐日常使用。"
-      },
-      "zh-Hans": {
-        "name": "历史版本",
-        "description": "旧版本归档，仅用于兼容性排查，不推荐日常使用。"
-      },
-      "zh-Hant": {
-        "name": "歷史版本",
-        "description": "舊版本封存，僅用於相容性排查，不建議日常使用。"
-      },
-      "en": {
-        "name": "Legacy Build",
-        "description": "Archived old build, for compatibility testing only."
-      }
-    }
-  },
-  {
-    "icon": "https://whiteshellteam.github.io/client/assets/img/logo.png",
-    "id": 1005,
-    "name": "Resource Pack Bundle",
-    "packageName": "com.whiteshell.respack",
+    "icon": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/icons/npatch.png",
+    "id": 2002,
+    "name": "NPatch",
+    "packageName": "top.nkbe.npatch",
     "support": true,
-    "type": "内测",
-    "url": "https://example.com/download/respack-bundle-0.9.0.apk",
-    "versionCode": 900,
-    "versionName": "0.9.0",
-    "description": "内测资源包合集，功能尚未定型，反馈请走 KOOK。",
+    "type": "工具",
+    "url": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/apk/npatch-1.0.7.apk",
+    "versionCode": 107,
+    "versionName": "1.0.7",
+    "description": "轻量级免 root 模块加载器，支持 Shizuku 模式。",
     "locales": {
       "zh": {
-        "name": "资源包合集（内测）",
-        "description": "内测资源包合集，功能尚未定型，反馈请走 KOOK。"
+        "name": "NPatch",
+        "description": "轻量级免 root 模块加载器，支持 Shizuku 模式。"
       },
       "zh-Hans": {
-        "name": "资源包合集（内测）",
-        "description": "内测资源包合集，功能尚未定型，反馈请走 KOOK。"
+        "name": "NPatch",
+        "description": "轻量级免 root 模块加载器，支持 Shizuku 模式。"
       },
       "zh-Hant": {
-        "name": "資源包合集（內測）",
-        "description": "內測資源包合集，功能尚未定型，回饋請走 KOOK。"
+        "name": "NPatch",
+        "description": "輕量級免 root 模組載入器，支援 Shizuku 模式。"
       },
       "en": {
-        "name": "Resource Pack Bundle (Alpha)",
-        "description": "Alpha resource pack bundle. Features not final."
+        "name": "NPatch",
+        "description": "Lightweight rootless module loader with Shizuku support."
       }
     }
   }
