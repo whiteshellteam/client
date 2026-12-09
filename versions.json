@@ -31,5 +31,15 @@
     "versionCode": 107,
     "versionName": "1.0.7",
     "mirror": "https://github.com/whiteshellteam/client/releases/download/apps-20261210/npatch-1.0.7.apk"
+  },
+  {
+    "icon": "https://whiteshellteam.github.io/client/assets/img/icons/kook.png",
+    "id": 2003,
+    "name": "KOOK",
+    "support": true,
+    "type": "社交",
+    "url": "https://github.com/whiteshellteam/client/releases/download/apps-20261210/kook-1.91.0.apk",
+    "versionCode": 19100,
+    "versionName": "1.91.0"
   }
 ]
