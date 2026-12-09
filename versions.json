@@ -5,7 +5,7 @@
     "name": "LSPatch",
     "support": true,
     "type": "工具",
-    "url": "https://whiteshellteam.github.io/client/apk/lspatch-1.2.apk",
+    "url": "https://github.com/whiteshellteam/client/releases/download/apps-20261210/lspatch-1.2.apk",
     "versionCode": 120,
     "versionName": "1.2"
   },
@@ -15,7 +15,7 @@
     "name": "NPatch",
     "support": true,
     "type": "工具",
-    "url": "https://whiteshellteam.github.io/client/apk/npatch-1.0.7.apk",
+    "url": "https://github.com/whiteshellteam/client/releases/download/apps-20261210/npatch-1.0.7.apk",
     "versionCode": 107,
     "versionName": "1.0.7"
   }
