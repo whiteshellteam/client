@@ -1,23 +1,21 @@
 [
   {
-    "icon": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/icons/lspatch.png",
+    "icon": "https://whiteshell-data-1395385441.cos.ap-guangzhou.myqcloud.com/apps/icons/lspatch.png",
     "id": 2001,
     "name": "LSPatch",
-    "packageName": "org.lsposed.lspatch",
     "support": true,
     "type": "工具",
-    "url": "https://raw.githubusercontent.com/whiteshellteam/client/main/apk/lspatch-1.2.apk",
+    "url": "https://whiteshell-data-1395385441.cos.ap-guangzhou.myqcloud.com/apps/lspatch-1.2.apk.",
     "versionCode": 120,
     "versionName": "1.2"
   },
   {
-    "icon": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/icons/npatch.png",
+    "icon": "https://whiteshell-data-1395385441.cos.ap-guangzhou.myqcloud.com/apps/icons/npatch.png",
     "id": 2002,
     "name": "NPatch",
-    "packageName": "top.nkbe.npatch",
     "support": true,
     "type": "工具",
-    "url": "https://gitee.com/WhiteShellTeam/whiteshell-apps/raw/master/apk/npatch-1.0.7.apk",
+    "url": "https://whiteshell-data-1395385441.cos.ap-guangzhou.myqcloud.com/apps/npatch-1.0.7.apk.",
     "versionCode": 107,
     "versionName": "1.0.7"
   }
