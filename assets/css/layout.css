@@ -3,22 +3,16 @@
    页面骨架：背景、顶部导航、移动端抽屉、首屏、视觉元素、分区与页脚。
    ========================================================================== */
 /* 背景层：浅色下纯色，深色下额外叠两团光晕 */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);transition:background-color .5s ease}
+.bg{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-color:var(--bg);
+  background-image:var(--page-grad);
+  background-size:120vw 150vh;
+  background-position:10vw -30vh;
+  background-repeat:no-repeat;
+  transition:background-color .4s ease;
+}
 
-/* 光晕：默认不显示，只有深色模式才出现 */
-.orb{display:none}
-[data-theme="dark"] .orb{
-  display:block;position:absolute;left:50%;transform:translateX(-50%);
-  border-radius:50%;pointer-events:none;
-}
-[data-theme="dark"] .orb.a{
-  top:-42vh;width:min(1500px,180vw);height:min(1050px,120vh);
-  background:radial-gradient(closest-side,rgba(64,120,255,.13),transparent 68%);
-}
-[data-theme="dark"] .orb.b{
-  bottom:-46vh;width:min(1200px,150vw);height:min(820px,100vh);
-  background:radial-gradient(closest-side,rgba(0,150,220,.05),transparent 72%);
-}
 /* 顶部导航 */
 /* ================= 方案一：传统专业全宽导航栏 ================= */
 .nav{
