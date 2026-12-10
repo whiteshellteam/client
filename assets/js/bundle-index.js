@@ -511,7 +511,7 @@ window.WS.docs = {
   }
 
 
-  /** FAQ 展开/收起：高度 + 底部内边距 + 透明度同步过渡 */
+  /** FAQ 展开/收起：可从任意中间状态反向，随时点随时响应 */
   function initFaq() {
     var list = WS.$$('.faq details');
     if (!list.length) return;
@@ -519,67 +519,95 @@ window.WS.docs = {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
 
-    var PAD = 24;   /* .ans 的底部内边距，收起时必须一起归零，否则会残留 24px 造成收尾跳动 */
+    var PAD = 24;   /* .ans 的底部内边距；border-box 下算目标高度时要带上 */
 
     list.forEach(function (item) {
       var summary = WS.$('summary', item);
       var ans = WS.$('.ans', item);
       if (!summary || !ans) return;
 
-      var busy = false;
+      var wantOpen = item.open;    /* 目标状态，点击即翻转，不等动画结束 */
+      var timer = 0;
+      var onDone = null;
 
-      /* 高度、内边距、透明度三者在同一帧一起改，避免文字先消失再淡入 */
-      function tween(to, padTo, opTo, done) {
-        var fired = false;
-        function finish() {
-          if (fired) return;
-          fired = true;
-          ans.removeEventListener('transitionend', onEnd);
-          window.clearTimeout(timer);
-          done();
-          ans.style.height = '';
-          ans.style.paddingBottom = '';
-          ans.style.opacity = '';
-          busy = false;
+      /* 真实展开高度：临时切到 auto 量一次并缓存，窗口尺寸变化时作废 */
+      function fullHeight() {
+        if (item.__faqH) return item.__faqH;
+        var prev = ans.style.cssText;
+        ans.style.transition = 'none';
+        ans.style.height = 'auto';
+        ans.style.paddingBottom = PAD + 'px';
+        var h = ans.offsetHeight;
+        ans.style.cssText = prev;
+        ans.offsetHeight;
+        item.__faqH = h;
+        return h;
+      }
+
+      function onEnd(ev) {
+        if (ev.propertyName === 'height') settle();
+      }
+
+      function stop() {
+        window.clearTimeout(timer);
+        ans.removeEventListener('transitionend', onEnd);
+      }
+
+      function settle() {
+        stop();
+        if (onDone) {
+          var fn = onDone;
+          onDone = null;
+          fn();
         }
-        function onEnd(ev) {
-          if (ev.propertyName === 'height') finish();
-        }
-        requestAnimationFrame(function () {
-          ans.style.height = to + 'px';
+        ans.style.height = '';
+        ans.style.paddingBottom = '';
+        ans.style.opacity = '';
+      }
+
+      /** 从"当前实际高度"出发动画到目标，所以中途反向也是连着的 */
+      function animate(toH, padTo, opTo, done) {
+        stop();
+        onDone = done;
+
+        var from = ans.getBoundingClientRect().height;
+        ans.style.transition = 'none';
+        ans.style.height = from + 'px';
+        ans.offsetHeight;            /* 固定起点 */
+        ans.style.transition = '';
+
+        window.requestAnimationFrame(function () {
+          ans.style.height = toH + 'px';
           ans.style.paddingBottom = padTo + 'px';
           ans.style.opacity = opTo;
         });
+
         ans.addEventListener('transitionend', onEnd);
-        var timer = window.setTimeout(finish, 520);
+        timer = window.setTimeout(settle, 560);
       }
 
       summary.addEventListener('click', function (e) {
         e.preventDefault();
-        if (busy) return;
-        busy = true;
 
-        if (item.open) {
-          /* 收起：固定当前高度 → 与内边距、透明度同步归零 */
-          ans.style.height = ans.offsetHeight + 'px';
-          ans.style.paddingBottom = PAD + 'px';
-          ans.style.opacity = '1';
-          ans.offsetHeight;
-          tween(0, 0, '0', function () { item.open = false; });
-        } else {
-          /* 展开：先压到 0 并量出真实高度，再在同一帧把三者一起放到目标值 */
-          ans.style.height = '0px';
-          ans.style.paddingBottom = '0px';
-          ans.style.opacity = '0';
+        wantOpen = !wantOpen;
+
+        if (wantOpen) {
           item.open = true;
-          /* box-sizing 是 border-box：height 含内边距，所以目标高度要加上底部留白，
-             否则动画结束时高度会突然多出 24px，分割线就会"晚一步"往下跳 */
-          var target = ans.scrollHeight + PAD;
-          ans.offsetHeight;
-          tween(target, PAD, '1', function () {});
+          animate(fullHeight(), PAD, '1', function () {
+            item.__faqH = ans.offsetHeight || item.__faqH;
+          });
+        } else {
+          animate(0, 0, '0', function () {
+            item.open = false;
+          });
         }
       });
     });
+
+    /* 窗口尺寸变化后高度缓存作废 */
+    window.addEventListener('resize', function () {
+      list.forEach(function (d) { d.__faqH = 0; });
+    }, { passive: true });
   }
 
   WS.effects = {
