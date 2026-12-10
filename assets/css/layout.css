@@ -2,15 +2,18 @@
    WhiteShell · Layout
    页面骨架：背景、顶部导航、移动端抽屉、首屏、视觉元素、分区与页脚。
    ========================================================================== */
-/* 背景层：浅色下纯色，深色下额外叠两团光晕 */
+/* 背景层：渐变声明完全照搬 XtMapper-docs 的 .page 规则
+   （原站内容列从 10vw 开始，我们是全宽，所以把图层左移 10vw 让起点对齐视口左缘） */
 .bg{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  position:fixed;top:0;right:0;bottom:0;left:-10vw;
+  z-index:-1;pointer-events:none;
   background-color:var(--bg);
-  background-image:var(--page-grad);
-  background-size:120vw 150vh;
-  background-position:50% -30vh;
-  background-repeat:no-repeat;
-  transition:background-color .4s ease;
+}
+[data-theme=light] .bg{
+  background:radial-gradient(#5754f311,#0e657423,transparent 90%) 10vw -30vh / 120vw 150vh;
+}
+[data-theme=dark] .bg{
+  background:radial-gradient(#5754f327,#740e3e46,transparent 90%) 10vw -30vh / 120vw 150vh;
 }
 
 /* 顶部导航 */
