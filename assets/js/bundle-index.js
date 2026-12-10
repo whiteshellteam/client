@@ -511,7 +511,7 @@ window.WS.docs = {
   }
 
 
-  /** FAQ 展开/收起：任意时刻可反向，首次打开也有完整动画 */
+  /** FAQ 展开/收起：可随时反向；时长随距离自适应，避免短距离时看着像闪 */
   function initFaq() {
     var list = WS.$$('.faq details');
     if (!list.length) return;
@@ -519,7 +519,7 @@ window.WS.docs = {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
 
-    var PAD = 24;   /* .ans 底部内边距；border-box 下目标高度要带上 */
+    var PAD = 24;   /* .ans 底部内边距；border-box 下算目标高度要带上 */
 
     list.forEach(function (item) {
       var summary = WS.$('summary', item);
@@ -529,21 +529,21 @@ window.WS.docs = {
       var wantOpen = item.open;
       var timer = 0;
       var onDone = null;
+      var lastClick = 0;
 
-      function transitionOn() { ans.style.transition = ''; }
-      function transitionOff() { ans.style.transition = 'none'; }
-
-      /* 量一次「完全展开」的真实高度并缓存；必须在 details 打开、内容已渲染时调用 */
+      /* 量一次「完全展开」的真实高度并缓存（需在 details 打开、内容已渲染时调用） */
       function measureFull() {
         if (item.__faqH) return item.__faqH;
         var h0 = ans.style.height;
         var p0 = ans.style.paddingBottom;
         var t0 = ans.style.transition;
+        var d0 = ans.style.transitionDuration;
         ans.style.transition = 'none';
         ans.style.height = 'auto';
         ans.style.paddingBottom = PAD + 'px';
         var h = ans.offsetHeight;
         ans.style.transition = t0;
+        ans.style.transitionDuration = d0;
         ans.style.height = h0;
         ans.style.paddingBottom = p0;
         ans.offsetHeight;
@@ -555,12 +555,6 @@ window.WS.docs = {
         if (ev.propertyName === 'height') settle();
       }
 
-      function stop() {
-        window.clearTimeout(timer);
-        ans.removeEventListener('transitionend', onEnd);
-        onDone = null;
-      }
-
       function settle() {
         window.clearTimeout(timer);
         ans.removeEventListener('transitionend', onEnd);
@@ -569,58 +563,66 @@ window.WS.docs = {
         if (fn) fn();
         ans.style.height = '';
         ans.style.paddingBottom = '';
-        ans.style.opacity = '';
+        ans.style.transitionDuration = '';
+        ans.style.willChange = '';
       }
 
-      /** 从 fromH 动画到 toH；先钉住起点再放开过渡，中途反向不会跳 */
-      function run(fromH, toH, padTo, opTo, done) {
-        stop();
+      /* 时长随位移变化：短位移用短时长，长位移最长 0.42s，不会出现"一帧闪过" */
+      function run(fromH, toH, padTo, done) {
+        window.clearTimeout(timer);
+        ans.removeEventListener('transitionend', onEnd);
         onDone = done;
 
-        transitionOff();
+        var dist = Math.abs(toH - fromH);
+        var dur = Math.min(0.42, Math.max(0.2, dist / 520));
+
+        ans.style.transition = 'none';
         ans.style.height = fromH + 'px';
         ans.style.paddingBottom = (fromH > 0 ? PAD : 0) + 'px';
-        ans.style.opacity = opTo === '0' ? '1' : '0';
-        ans.offsetHeight;           /* 让起点生效 */
-        transitionOn();
+        ans.style.willChange = 'height';
+        ans.offsetHeight;              /* 钉住起点 */
+        ans.style.transition = '';
+        ans.style.transitionDuration = dur.toFixed(2) + 's, ' + dur.toFixed(2) + 's';
 
         window.requestAnimationFrame(function () {
           ans.style.height = toH + 'px';
           ans.style.paddingBottom = padTo + 'px';
-          ans.style.opacity = opTo;
         });
 
         ans.addEventListener('transitionend', onEnd);
-        timer = window.setTimeout(settle, 620);
+        timer = window.setTimeout(settle, dur * 1000 + 180);
       }
 
       summary.addEventListener('click', function (e) {
         e.preventDefault();
+
+        /* 100ms 内的连点直接忽略，避免快速双击造成"闪一下" */
+        var now = Date.now();
+        if (now - lastClick < 100) return;
+        lastClick = now;
+
         wantOpen = !wantOpen;
 
         if (wantOpen) {
           if (!item.open) {
-            /* 首次/关闭态打开：先让内容渲染出来，同时把高度钉在 0，避免瞬间撑开 */
-            transitionOff();
+            ans.style.transition = 'none';
             ans.style.height = '0px';
             ans.style.paddingBottom = '0px';
-            ans.style.opacity = '0';
-            item.open = true;
+            item.open = true;              /* 先渲染内容，但高度仍为 0 */
             ans.offsetHeight;
             var full = measureFull();
-            run(0, full, PAD, '1', function () {
+            run(0, full, PAD, function () {
               item.__faqH = ans.offsetHeight || item.__faqH;
             });
           } else {
-            /* 展开途中反向：从当前高度接着长回去 */
             var from = ans.getBoundingClientRect().height;
-            run(from, measureFull(), PAD, '1', function () {
+            run(from, measureFull(), PAD, function () {
               item.__faqH = ans.offsetHeight || item.__faqH;
             });
           }
         } else {
           var back = ans.getBoundingClientRect().height;
-          run(back, 0, 0, '0', function () { item.open = false; });
+          run(back, 0, 0, function () { item.open = false; });
         }
       });
     });
