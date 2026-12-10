@@ -49,13 +49,15 @@
   }
 
 
-  /** FAQ 展开：高度 + 透明度平滑过渡（不是瞬间弹开） */
+  /** FAQ 展开/收起：高度 + 底部内边距 + 透明度同步过渡 */
   function initFaq() {
     var list = WS.$$('.faq details');
     if (!list.length) return;
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;   /* 系统开启「减少动态效果」时保持原生行为 */
+    if (reduce) return;
+
+    var PAD = 24;   /* .ans 的底部内边距，收起时必须一起归零，否则会残留 24px 造成收尾跳动 */
 
     list.forEach(function (item) {
       var summary = WS.$('summary', item);
@@ -64,24 +66,26 @@
 
       var busy = false;
 
-      /* 把当前高度动画到目标高度，结束后清掉内联样式 */
-      function tween(to, done) {
+      /* 先改 open 状态、再清内联样式：顺序反了会让 height 短暂变成 auto，肉眼就是"卡一下" */
+      function tween(to, padTo, done) {
         var fired = false;
         function finish() {
           if (fired) return;
           fired = true;
           ans.removeEventListener('transitionend', onEnd);
           window.clearTimeout(timer);
+          done();
           ans.style.height = '';
+          ans.style.paddingBottom = '';
           ans.style.opacity = '';
           busy = false;
-          done();
         }
         function onEnd(ev) {
           if (ev.propertyName === 'height') finish();
         }
         requestAnimationFrame(function () {
           ans.style.height = to + 'px';
+          ans.style.paddingBottom = padTo + 'px';
         });
         ans.addEventListener('transitionend', onEnd);
         var timer = window.setTimeout(finish, 520);
@@ -93,24 +97,21 @@
         busy = true;
 
         if (item.open) {
-          /* 收起：固定当前高度 → 动画到 0 → 再移除 open */
+          /* 收起 */
           ans.style.height = ans.offsetHeight + 'px';
+          ans.style.paddingBottom = PAD + 'px';
           ans.style.opacity = '1';
-          ans.offsetHeight;                     /* 强制回流，让起始高度生效 */
-          tween(0, function () { item.open = false; });
+          ans.offsetHeight;
+          tween(0, 0, function () { item.open = false; });
         } else {
-          /* 展开：先压到 0，再量真实高度，避免一帧闪现 */
+          /* 展开：先压到 0 再量高度，避免第一帧闪一下 */
           ans.style.height = '0px';
+          ans.style.paddingBottom = '0px';
           ans.style.opacity = '0';
           item.open = true;
           var target = ans.scrollHeight;
-          ans.style.height = '0px';
-          ans.style.opacity = '0';
           ans.offsetHeight;
-          requestAnimationFrame(function () {
-            ans.style.opacity = '1';
-            tween(target, function () {});
-          });
+          tween(target, PAD, function () {});
         }
       });
     });
