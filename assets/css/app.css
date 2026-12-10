@@ -96,7 +96,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   background-color:var(--bg);
   background-image:var(--page-grad);
   background-size:120vw 150vh;
-  background-position:10vw -30vh;
+  background-position:50% -30vh;
   background-repeat:no-repeat;
   transition:background-color .4s ease;
 }
