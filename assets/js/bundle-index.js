@@ -572,7 +572,9 @@ window.WS.docs = {
           ans.style.paddingBottom = '0px';
           ans.style.opacity = '0';
           item.open = true;
-          var target = ans.scrollHeight;
+          /* box-sizing 是 border-box：height 含内边距，所以目标高度要加上底部留白，
+             否则动画结束时高度会突然多出 24px，分割线就会"晚一步"往下跳 */
+          var target = ans.scrollHeight + PAD;
           ans.offsetHeight;
           tween(target, PAD, '1', function () {});
         }
