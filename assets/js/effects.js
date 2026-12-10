@@ -66,8 +66,8 @@
 
       var busy = false;
 
-      /* 先改 open 状态、再清内联样式：顺序反了会让 height 短暂变成 auto，肉眼就是"卡一下" */
-      function tween(to, padTo, done) {
+      /* 高度、内边距、透明度三者在同一帧一起改，避免文字先消失再淡入 */
+      function tween(to, padTo, opTo, done) {
         var fired = false;
         function finish() {
           if (fired) return;
@@ -86,6 +86,7 @@
         requestAnimationFrame(function () {
           ans.style.height = to + 'px';
           ans.style.paddingBottom = padTo + 'px';
+          ans.style.opacity = opTo;
         });
         ans.addEventListener('transitionend', onEnd);
         var timer = window.setTimeout(finish, 520);
@@ -97,21 +98,21 @@
         busy = true;
 
         if (item.open) {
-          /* 收起 */
+          /* 收起：固定当前高度 → 与内边距、透明度同步归零 */
           ans.style.height = ans.offsetHeight + 'px';
           ans.style.paddingBottom = PAD + 'px';
           ans.style.opacity = '1';
           ans.offsetHeight;
-          tween(0, 0, function () { item.open = false; });
+          tween(0, 0, '0', function () { item.open = false; });
         } else {
-          /* 展开：先压到 0 再量高度，避免第一帧闪一下 */
+          /* 展开：先压到 0 并量出真实高度，再在同一帧把三者一起放到目标值 */
           ans.style.height = '0px';
           ans.style.paddingBottom = '0px';
           ans.style.opacity = '0';
           item.open = true;
           var target = ans.scrollHeight;
           ans.offsetHeight;
-          tween(target, PAD, function () {});
+          tween(target, PAD, '1', function () {});
         }
       });
     });
