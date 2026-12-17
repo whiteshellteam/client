@@ -1,29 +1,29 @@
 {
-  "version": 1,
+  "version": 2,
   "locales": {
     "zh-CN": {
       "title": "用户使用协议",
       "agree": "同意并继续",
       "disagree": "退出",
-      "body": "本项目仅用于学习与技术用途，仅支持单人游戏游玩。\n\n本辅助没有任何代理、分销或代充渠道，请勿向任何个人购买所谓授权或服务。\n\n云端已禁止将“管理员”“代理”等冒充文本设置为昵称、称号或水印，并对软件支持的全部语言进行拦截，防止通过截图冒充代理头衔诱导购买。\n\n使用本服务产生的风险由用户自行承担。因使用本服务导致的账号封禁、数据丢失、设备损坏或其他损失，开发者不承担责任。\n\n安装后请在 24 小时内卸载本辅助，逾期未卸载产生的一切后果由用户自行承担。\n\n官方频道：<a href=\"{discord_url}\">Discord</a>"
+      "body": "欢迎使用 WhiteShell。使用前请阅读以下内容，继续使用即表示你已了解并同意本协议。\n\n<b>一、用途</b><br>本项目仅用于学习、研究与技术交流，仅支持单人游戏游玩，请勿用于影响游戏公平或其他不当用途。\n\n<b>二、风险</b><br>请自行评估使用风险。因使用本服务产生的账号限制、数据丢失、设备异常或其他损失，由用户自行承担。\n\n<b>三、卸载</b><br>安装后请在 24 小时内卸载本辅助，以降低账号与设备风险。\n\n<b>四、规范</b><br>请遵守所在地区法律法规及游戏平台规则，因违规使用造成的后果由用户自行承担。\n\n<b>五、更新</b><br>协议内容可能随版本更新调整，请以当前页面展示的内容为准。\n\n官方频道：<a href=\"{discord_url}\">Discord</a>"
     },
     "zh-HK": {
       "title": "用戶使用協議",
       "agree": "同意並繼續",
       "disagree": "退出",
-      "body": "本項目僅用於學習與技術用途，僅支援單人遊戲遊玩。\n\n本輔助沒有任何代理、分銷或代充渠道，請勿向任何個人購買所謂授權或服務。\n\n雲端已禁止將「管理員」「代理」等冒充文字設定為暱稱、稱號或水印，並對軟件支援的全部語言進行攔截，防止透過截圖冒充代理頭銜誘導購買。\n\n使用本服務產生的風險由用戶自行承擔。因使用本服務導致的帳號封禁、資料遺失、裝置損壞或其他損失，開發者不承擔責任。\n\n安裝後請在 24 小時內卸載本輔助，逾期未卸載產生的一切後果由用戶自行承擔。\n\n官方頻道：<a href=\"{discord_url}\">Discord</a>"
+      "body": "歡迎使用 WhiteShell。使用前請閱讀以下內容，繼續使用即表示你已了解並同意本協議。\n\n<b>一、用途</b><br>本項目僅用於學習、研究與技術交流，僅支援單人遊戲遊玩，請勿用於影響遊戲公平或其他不當用途。\n\n<b>二、風險</b><br>請自行評估使用風險。因使用本服務產生的帳號限制、資料遺失、裝置異常或其他損失，由用戶自行承擔。\n\n<b>三、卸載</b><br>安裝後請在 24 小時內卸載本輔助，以降低帳號與裝置風險。\n\n<b>四、規範</b><br>請遵守所在地區法律法規及遊戲平台規則，因違規使用造成的後果由用戶自行承擔。\n\n<b>五、更新</b><br>協議內容可能隨版本更新調整，請以當前頁面展示的內容為準。\n\n官方頻道：<a href=\"{discord_url}\">Discord</a>"
     },
     "zh-TW": {
       "title": "使用者使用協議",
       "agree": "同意並繼續",
       "disagree": "結束",
-      "body": "本專案僅用於學習與技術用途，僅支援單人遊戲遊玩。\n\n本輔助沒有任何代理、分銷或代儲管道，請勿向任何個人購買所謂授權或服務。\n\n雲端已禁止將「管理員」「代理」等冒充文字設為暱稱、稱號或浮水印，並對軟體支援的全部語言進行攔截，防止透過截圖冒充代理頭銜誘導購買。\n\n使用本服務產生的風險由使用者自行承擔。因使用本服務導致的帳號封禁、資料遺失、裝置損壞或其他損失，開發者不承擔責任。\n\n安裝後請在 24 小時內解除安裝本輔助，逾期未解除安裝產生的一切後果由使用者自行承擔。\n\n官方頻道：<a href=\"{discord_url}\">Discord</a>"
+      "body": "歡迎使用 WhiteShell。使用前請閱讀以下內容，繼續使用即表示你已了解並同意本協議。\n\n<b>一、用途</b><br>本專案僅用於學習、研究與技術交流，僅支援單人遊戲遊玩，請勿用於影響遊戲公平或其他不當用途。\n\n<b>二、風險</b><br>請自行評估使用風險。因使用本服務產生的帳號限制、資料遺失、裝置異常或其他損失，由使用者自行承擔。\n\n<b>三、解除安裝</b><br>安裝後請在 24 小時內解除安裝本輔助，以降低帳號與裝置風險。\n\n<b>四、規範</b><br>請遵守所在地區法律法規及遊戲平台規則，因違規使用造成的後果由使用者自行承擔。\n\n<b>五、更新</b><br>協議內容可能隨版本更新調整，請以當前頁面展示的內容為準。\n\n官方頻道：<a href=\"{discord_url}\">Discord</a>"
     },
     "en": {
       "title": "User Agreement",
       "agree": "Agree and continue",
       "disagree": "Exit",
-      "body": "This project is for learning and technical purposes only, and supports single-player gameplay only.\n\nThis tool has no agents, resellers, distributors or top-up channels. Do not purchase any claimed license or service from individuals.\n\nThe cloud blocks impersonation text such as \"admin\" and \"agent\" from being set as nicknames, titles or watermarks, across all languages supported by the software, to prevent screenshots from impersonating agent titles and inducing purchases.\n\nYou use this service at your own risk. The developer is not liable for account bans, data loss, device damage or other losses caused by using this service.\n\nPlease uninstall this tool within 24 hours after installation. You are responsible for all consequences of failing to do so.\n\nOfficial channel: <a href=\"{discord_url}\">Discord</a>"
+      "body": "Welcome to WhiteShell. Please read the following before use. Continuing to use the service means you understand and agree to these terms.\n\n<b>1. Purpose</b><br>This project is for learning, research and technical exchange only, and supports single-player gameplay only. Please do not use it to affect fair play or for other improper purposes.\n\n<b>2. Risk</b><br>Please assess the risks yourself. Any account restrictions, data loss, device issues or other losses arising from use of this service are your responsibility.\n\n<b>3. Uninstall</b><br>Please uninstall this tool within 24 hours after installation to reduce account and device risks.\n\n<b>4. Conduct</b><br>Please comply with local laws and game platform rules. You are responsible for consequences caused by misuse.\n\n<b>5. Updates</b><br>These terms may be updated with new versions. Please refer to the content shown on this page.\n\nOfficial channel: <a href=\"{discord_url}\">Discord</a>"
     }
   }
 }
